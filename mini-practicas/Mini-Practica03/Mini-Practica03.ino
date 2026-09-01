@@ -56,6 +56,11 @@ void loop() {
     if (count < 5) {
       digitalWrite(leds[count], HIGH);
       count++;
+    }else{ // Reiniciar contador si se supera el 5
+      count = 0;
+      for (int i=0; i< 5; i++){
+        digitalWrite(leds[i], LOW);
+      }
     }
 
     Serial.println(count); 
