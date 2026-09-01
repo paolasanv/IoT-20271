@@ -1,18 +1,19 @@
 /*
-* Mini Practica 04
-* El LDR obtiene una lectura entre 0 y 4096.
-* Mayor Luz -> Menor resistencia
-* Menor Luz -> Mayor resistencia
-*
-* Requerimos 4096/6 para los siguientes casos:
-*
-* [0,682] -> Resistencia baja, todos los leds apagados
-* (682,1365] -> 1 leds enciende 
-* (1365,2048] -> 2 leds encienden 
-* (2048,2730] -> 3 leds encienden 
-* (2730,3413] -> 4 leds encienden 
-* (3413,4096] -> Resistencia alta, todos los leds encendidos
-*/
+ * Mini Practica 04
+ *
+ * El LDR obtiene una lectura entre 0 y 4096.
+ * Mayor Luz -> Menor resistencia -> Menor lectura ADC
+ * Menor Luz -> Mayor resistencia -> Mayor lectura ADC
+ *
+ * Requerimos 4096/6 para los siguientes casos:
+ *
+ * [0,682]       -> Resistencia baja, todos los LEDs apagados
+ * (682,1365]    -> 1 LED encendido
+ * (1365,2048]   -> 2 LEDs encendidos
+ * (2048,2730]   -> 3 LEDs encendidos
+ * (2730,3413]   -> 4 LEDs encendidos
+ * (3413,4096]   -> Resistencia alta, todos los LEDs encendidos
+ */
 
 #define PinADC 34 
 #define led1 14
@@ -32,24 +33,18 @@ void setup() {
 
 void loop() {
   int prom = media(1000, PinADC);   //Asigno a una variable el resultado de la función media
-  if(prom > 3413){ //Todos los leds apagados
-    // encender 5 leds 
+  if(prom > 3413){ 
     encenderLeds(5);
   }else if (prom > 2730){
-    // encender 4 leds
     encenderLeds(4);
   }else if(prom > 2048){
-    // encender 3 led
     encenderLeds(3);
   }else if(prom > 1365){
-    //encender 2 leds
     encenderLeds(2);
   }else if(prom > 682){
-    //encender 1 led
     encenderLeds(1);
-  }else{ // apagar todos los leds
+  }else{ 
     encenderLeds(0);
-    
   }
 }
 
