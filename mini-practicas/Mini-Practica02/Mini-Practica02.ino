@@ -10,6 +10,7 @@
 #define led4 25
 #define led5 33
 const int leds[5] = {led1,led2,led3,led4,led5};
+int espera = 45;
 
 void setup(){
   for (int i = 0; i < 5 ; i++) {
@@ -19,14 +20,14 @@ void setup(){
 
 void loop(){
    for (int i = 0; i < 5; i++) {
-    digitalWrite(leds[i], HIGH); //Mantener encendido 25 ms
-    delay(35);
+    digitalWrite(leds[i], HIGH); //Mantener encendido
+    delay(espera);
     digitalWrite(leds[i], LOW);  //Apagar
   }
   delay(200);
   for (int i = 4; i >= 0; i--) {
-    digitalWrite(leds[i], HIGH); //Mantener apagado 25 ms
-    delay(35);
+    digitalWrite(leds[i], HIGH); //Mantener apagado 
+    delay(espera);
     digitalWrite(leds[i], LOW); //Encender
   }
   delay(200); 

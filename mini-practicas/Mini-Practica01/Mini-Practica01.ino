@@ -11,12 +11,12 @@
  * 
  * Como f = 1/T (Hz) entonces f = 1/(2*espera * 10^-3) 
  *
- * La frecuencia encontrada es f = 1/(2 * 12* 10^-3) = X Hz
+ * La frecuencia encontrada es f = 50 Hz
  *
  */
 
 #define led1 14 
-const int espera = 12;  //Variable a modificar hasta encontrar el valor que hace imperceptible el parpadeo del led
+const int espera = 10;  //Variable a modificar hasta encontrar el valor que hace imperceptible el parpadeo del led
 
 void setup() {
   pinMode(led1, OUTPUT);
