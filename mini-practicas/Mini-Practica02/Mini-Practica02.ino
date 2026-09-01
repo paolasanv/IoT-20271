@@ -1,34 +1,62 @@
 /*
-* Mini Práctica 02
-*
-* Encender y apagar los 5 leds de la placa en forma secuencial en ambas direcciones.
-*/
+ * Mini Práctica 02
+ *
+ * Encender y apagar los 5 LEDs de la placa de forma secuencial.
+ *
+ */
 
+// Definición de los pines donde están conectados los LEDs
 #define led1 14
 #define led2 27
 #define led3 26
 #define led4 25
 #define led5 33
+
+// Arreglo que contiene los pines de los 5 LEDs.
 const int leds[5] = {led1,led2,led3,led4,led5};
+
+// Tiempo que permanece encendido cada LED, en milisegundos.
 int espera = 45;
 
 void setup(){
+
+  // Configurar cada uno de los pines de los LEDs como salida.
   for (int i = 0; i < 5 ; i++) {
     pinMode(leds[i], OUTPUT);
   }
 }
 
 void loop(){
-   for (int i = 0; i < 5; i++) {
-    digitalWrite(leds[i], HIGH); //Mantener encendido
+
+  // Primer recorrido: de LED 1 hacia LED 5.
+  for (int i = 0; i < 5; i++) {
+
+    // Encender el LED
+    digitalWrite(leds[i], HIGH); 
+
+    // Esperar el tiempo definido 
     delay(espera);
-    digitalWrite(leds[i], LOW);  //Apagar
+
+    // Apagar el LED actual
+    digitalWrite(leds[i], LOW);  
   }
+
+  // Pausa 
   delay(200);
+
+  // Segundo recorrido: de LED 5 hacia LED 1.
   for (int i = 4; i >= 0; i--) {
-    digitalWrite(leds[i], HIGH); //Mantener apagado 
+
+    // Encender el LED 
+    digitalWrite(leds[i], HIGH); 
+
+    // Esperar el tiempo definido
     delay(espera);
-    digitalWrite(leds[i], LOW); //Encender
+
+    // Apagar el LED actual 
+    digitalWrite(leds[i], LOW); 
   }
+
+  // Pausa 
   delay(200); 
 }
