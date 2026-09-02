@@ -18,20 +18,29 @@ const int leds[5] = {led1,led2,led3,led4,led5};
 // Tiempo que permanece encendido cada LED, en milisegundos.
 int espera = 45;
 
-void setup(){
 
-  // Configurar cada uno de los pines de los LEDs como salida.
+/**
+ * @brief Configura los pines utilizados por los LEDs.
+ *
+ * Los cinco pines correspondientes a los LEDs se configuran
+ * como salidas para poder controlar su estado.
+ */
+void setup(){
   for (int i = 0; i < 5 ; i++) {
     pinMode(leds[i], OUTPUT);
   }
 }
 
+
+/**
+ * @brief Controla el encendido secuencial de los LEDs.
+ *
+ */
 void loop(){
 
   // Primer recorrido: de LED 1 hacia LED 5.
   for (int i = 0; i < 5; i++) {
-
-    // Encender el LED
+    // Encender el LED 
     digitalWrite(leds[i], HIGH); 
 
     // Esperar el tiempo definido 
@@ -46,14 +55,13 @@ void loop(){
 
   // Segundo recorrido: de LED 5 hacia LED 1.
   for (int i = 4; i >= 0; i--) {
-
     // Encender el LED 
     digitalWrite(leds[i], HIGH); 
 
-    // Esperar el tiempo definido
+    // Esperar el tiempo definido 
     delay(espera);
 
-    // Apagar el LED actual 
+    // Apagar el LED actual
     digitalWrite(leds[i], LOW); 
   }
 
