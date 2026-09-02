@@ -1,4 +1,8 @@
 /*
+  Sánchez Victoria Leslie Paola - 320170513
+  Villa Briseño Fabián - 310349941
+*/
+/*
  * Mini Practica 04
  *
 * Encender los 5 LEDs de la placa según la cantidad de luz detectada por la fotorresistencia.
@@ -115,4 +119,3 @@ int media(int data_number, int pin) {
   value /= data_number; 
   return value; 
 }
-

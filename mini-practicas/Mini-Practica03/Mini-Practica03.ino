@@ -1,4 +1,8 @@
 /*
+  Sánchez Victoria Leslie Paola - 320170513
+  Villa Briseño Fabián - 310349941
+*/
+/*
 * Mini Práctica 03
 * 
 * Cada vez que se presione un botón de la placa, los LEDs se encenderán uno a uno en secuencia. 

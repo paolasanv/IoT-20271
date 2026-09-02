@@ -1,4 +1,8 @@
 /*
+  Sánchez Victoria Leslie Paola - 320170513
+  Villa Briseño Fabián - 310349941
+*/
+/*
  * Mini Práctica 02
  *
  * Encender y apagar los 5 LEDs de la placa de forma secuencial.

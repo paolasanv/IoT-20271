@@ -1,4 +1,9 @@
 /*
+  Sánchez Victoria Leslie Paola - 320170513
+  Villa Briseño Fabián - 310349941
+*/
+
+/*
  * Mini Práctica 01
  *
  * Encontrar la frecuencia en donde el ojo del ser humano deja de percibir el parpadeo de un diodo LED en dos casos: en movimiento y fijo.
