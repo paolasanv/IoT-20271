@@ -10,7 +10,9 @@
 
 //Declaración de variables
 const int timedelay = 10000; //delay microseconds
-int pwm_min = 50;
+
+const int maxDAC = 255;
+const int maxPWM = 255;
 
 void setup() {
   //Incializo comunicación serial
@@ -24,6 +26,10 @@ void setup() {
 
   //Configuración del PWM
   ledcAttach(pinPWM, frequencyPWM, resolutionPWM);
+
+  //Imprime los nombres
+  Serial.println("DAC, PWM");
+
 }
 
 void loop() {
@@ -45,7 +51,8 @@ void loop() {
     */
     
     // A * sen(x) + B
-    float seno =  0.5 * sin(i * M_PI / 180.0) + 0.5; 
+    float seno =  0.5 * sin(i * M_PI / 180.0) + 0.5;
+    float sen =  0.5 * sin(i * M_PI / 180.0) + 0.5;
     /*    
     Serial.print(", Min:"); Serial.print(0);   
     Serial.print(", Max:"); Serial.print(1);   
@@ -54,18 +61,24 @@ void loop() {
     Serial.print(seno);
     */
 
-    float seno_escalado = seno * 255;
+    //Convierte el 0-1 de sen a 0-255
+    //float seno_escalado = seno * 255;
 
-    dacWrite(pinDAC, seno_escalado);
-    ledcWrite(pinPWM, seno_escalado);
+    int valorDAC = seno * maxDAC;
+    int valorPWM = sen * maxPWM;
 
+    //Salidas analógicas
+    dacWrite(pinDAC, valorDAC);
+    ledcWrite(pinPWM, valorPWM);
+
+    int lecturaDAC = analogRead(pinADCDAC);
+    int lecturaPWM = analogRead(pinADCPWM);
+
+    //Formato y lectura
+    Serial.print(lecturaDAC);
     Serial.print(",");
-    Serial.print("DAC:");
-    Serial.println(analogRead(pinADCDAC));
+    Serial.println(lecturaPWM); 
 
-    Serial.print(",");
-    Serial.print("PWM:");
-    Serial.println(analogRead(pinADCPWM));   
     delayMicroseconds(timedelay);
   }
   
