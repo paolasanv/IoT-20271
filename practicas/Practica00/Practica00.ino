@@ -59,6 +59,11 @@ void loop(){
 void controlBluetooth() {
   while (BT.available()) {
     char dato = BT.read();
+
+    // Ignorar Enter, salto de línea y espacios
+    if (dato == '\r' || dato == '\n' || dato == ' ') {
+      continue;
+    }
   
     if (dato == '0') {
       for (int i = 0; i < 5; i++) {
