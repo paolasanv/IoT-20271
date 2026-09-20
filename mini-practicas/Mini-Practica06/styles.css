@@ -1,0 +1,123 @@
+/* ===== Paleta de azules ===== */
+:root {
+  --azul-noche:    #0D2B4E; /* header y footer */
+  --azul-medio:    #1F5FA8; /* botones y textos destacados */
+  --azul-claro:    #4C8FD6; /* hover y bordes */
+  --azul-hielo:    #CFE3F7; /* fondo de tarjetas */
+  --azul-niebla:   #EEF5FC; /* fondo de la página */
+  --texto-claro:   #FFFFFF;
+  --texto-oscuro:  #0D2B4E;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--texto-oscuro);
+  background-color: var(--azul-niebla);
+}
+
+/* ===== Header ===== */
+.encabezado {
+  background-color: var(--azul-noche);
+  color: var(--texto-claro);
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.encabezado h1 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ===== Botones de navegación ===== */
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.navegacion button {
+  font: inherit;
+  font-weight: 500;
+  color: var(--texto-claro);
+  background-color: var(--azul-medio);
+  border: 2px solid var(--azul-claro);
+  border-radius: 6px;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+}
+
+.navegacion button:hover {
+  background-color: var(--azul-claro);
+}
+
+.navegacion button:focus-visible {
+  outline: 3px solid var(--azul-hielo);
+  outline-offset: 2px;
+}
+
+/* ===== Contenido principal ===== */
+.principal {
+  flex: 1;
+  padding: 2rem 1rem;
+}
+
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Ambas tarjetas comparten exactamente las mismas dimensiones */
+.tarjeta {
+  margin: 0;
+  flex: 1 1 320px;
+  max-width: 480px;
+  background-color: var(--azul-hielo);
+  border: 2px solid var(--azul-claro);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tarjeta img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.tarjeta figcaption {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  color: var(--azul-medio);
+  font-weight: 500;
+}
+
+/* ===== Footer ===== */
+.pie {
+  background-color: var(--azul-noche);
+  color: var(--azul-hielo);
+  text-align: center;
+  padding: 1rem;
+}
+
+.pie p {
+  margin: 0;
+}
