@@ -12,18 +12,22 @@
     <h1>Mini Practica 06</h1>
     <nav class="navegacion" aria-label="Navegación principal">
       <button type="button">Inicio</button>
-      <button type="button">Galería</button>
-      <button type="button">Acerca de</button>
-      <button type="button">Contacto</button>
+      <button type="button" id="btnGaleria" onclick="window.location.href='contenido/galeria.html'">Galería</button>
+      <button type="button">Boton 1</button>
+      <button type="button">Boton 2</button>
     </nav>
   </header>
 
   <main class="principal">
     <section class="galeria" aria-label="Galería de imágenes">
       <figure class="tarjeta">
-        <img src="img/gato1.jpeg"
-             alt="Imagen de prueba" width="480" height="320">
-        <figcaption>Imagen de prueba</figcaption>
+        <img 
+             id = "clickGato"
+             src="img/miguelito/miguelito1.jpeg"
+             alt="Lic. Miguelito" width="480" height="320" style="cursor: pointer;">
+             <script src = "js/img_aleatorio.js"></script>
+             
+        <figcaption>Lic. Miguelito</figcaption>
       </figure>
 
       <figure class="tarjeta">
@@ -35,7 +39,7 @@
   </main>
 
   <footer class="pie">
-    <p>Mini Practica 06</p>
+    <p>Por: Fabián & Leslie</p>
   </footer>
 
 </body>
