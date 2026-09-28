@@ -1,4 +1,5 @@
 /* ===== Paleta de azules ===== */
+/* Variables CSS globales (se usan con var(--nombre)); cambiar un color aquí lo cambia en todo el sitio */
 :root {
   --azul-noche:    #0D2B4E; /* header y footer */
   --azul-medio:    #1F5FA8; /* botones y textos destacados */
@@ -10,21 +11,48 @@
 }
 
 /* ===== Base ===== */
+/* box-sizing: border-box hace que padding y borde se incluyan dentro del ancho/alto declarado */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* El body es un contenedor flex en columna con altura mínima de pantalla completa:
+   así el footer se queda abajo aunque haya poco contenido (junto con .principal { flex: 1 }) */
 body {
-  margin: 0;
-  min-height: 100vh;
+  margin: 0;                 /* quita el margen por defecto del navegador */
+  min-height: 100vh;         /* al menos el alto de la ventana */
   display: flex;
   flex-direction: column;
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; /* fuentes con alternativas */
   line-height: 1.5;
   color: var(--texto-oscuro);
   background-color: var(--azul-niebla);
+}
+
+/* ===== Video de fondo (modo Oiia) ===== */
+
+/* El video cubre toda la ventana, fijo y detrás del contenido; empieza invisible */
+.video-fondo {
+  position: fixed;
+  inset: 0;                  /* atajo para top/right/bottom/left: 0 */
+
+  width: 100vw;
+  height: 100vh;
+
+  object-fit: cover;         /* llena la pantalla recortando lo que sobre, sin deformar */
+  opacity: 0;                /* oculto por defecto */
+
+  z-index: 0;
+  pointer-events: none;      /* los clics lo atraviesan (no bloquea botones ni tarjetas) */
+
+  transition: opacity 0.5s ease; /* aparece/desaparece suavemente */
+}
+
+/* Clase que agrega oiia.js al iniciar el modo: hace visible el video (55%) */
+.video-fondo.activo {
+  opacity: 0.55;
 }
 
 /* ===== Header ===== */
@@ -36,22 +64,23 @@ body {
 }
 
 .encabezado h1 {
-  margin: 0 0 1rem;
+  margin: 0 0 1rem;          /* solo margen inferior para separarlo del menú */
   font-size: 2rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.02em;    /* ligera separación entre letras */
 }
 
 /* ===== Botones de navegación ===== */
+/* Menú en fila, centrado, que salta a otra línea si no caben los botones */
 .navegacion {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.75rem;              /* espacio entre botones */
 }
 
 .navegacion button {
-  font: inherit;
+  font: inherit;             /* usa la misma fuente del resto de la página (los botones no la heredan por defecto) */
   font-weight: 500;
   color: var(--texto-claro);
   background-color: var(--azul-medio);
@@ -61,46 +90,51 @@ body {
   cursor: pointer;
 }
 
+/* Al pasar el mouse el botón se aclara */
 .navegacion button:hover {
   background-color: var(--azul-claro);
 }
 
+/* Indicador visible al navegar con teclado (accesibilidad) */
 .navegacion button:focus-visible {
   outline: 3px solid var(--azul-hielo);
   outline-offset: 2px;
 }
 
 /* ===== Contenido principal ===== */
+/* flex: 1 hace que ocupe todo el espacio sobrante y empuje el footer hacia abajo */
 .principal {
   flex: 1;
   padding: 2rem 1rem;
 }
 
+/* Contenedor de las tarjetas: se acomodan en fila y bajan de línea según el ancho */
 .galeria {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: 1100px;         /* ancho máximo del bloque */
+  margin: 0 auto;            /* lo centra horizontalmente */
 }
 
 /* Ambas tarjetas comparten exactamente las mismas dimensiones */
 .tarjeta {
-  margin: 0;
-  flex: 1 1 320px;
+  margin: 0;                 /* quita el margen por defecto de <figure> */
+  flex: 1 1 320px;           /* pueden crecer y encogerse, con base de 320 px */
   max-width: 480px;
   background-color: var(--azul-hielo);
   border: 2px solid var(--azul-claro);
   border-radius: 8px;
-  overflow: hidden;
+  overflow: hidden;          /* recorta la imagen en las esquinas redondeadas */
 }
 
+/* Imagen de la tarjeta: ocupa todo el ancho con proporción fija 3:2 */
 .tarjeta img {
-  display: block;
+  display: block;            /* elimina el espacio extra que deja una imagen "inline" */
   width: 100%;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
+  object-fit: cover;         /* recorta para llenar el espacio sin deformar */
 }
 
 .tarjeta figcaption {
@@ -120,4 +154,52 @@ body {
 
 .pie p {
   margin: 0;
+}
+
+/* ===== Modo Oiia: gatos rebotando ===== */
+/* Prueba */
+/* Contenedor de las imágenes que rebotan: capa transparente que cubre toda la pantalla */
+
+#zonaGatos {
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  overflow: hidden;          /* nada se sale de la ventana */
+  pointer-events: none;      /* los clics atraviesan la capa */
+
+  z-index: 10;               /* por encima del contenido normal y del video */
+}
+
+/* Imágenes móviles: oiia.js les da tamaño y posición (con transform) */
+
+.gato-rebotando {
+  position: absolute;
+
+  object-fit: cover;
+
+  border: 4px solid white;
+  border-radius: 20px;
+  box-shadow: 0 0 15px black;
+
+  user-select: none;         /* no se pueden seleccionar */
+  pointer-events: none;      /* no capturan clics */
+}
+
+/* Estado Oiia: oiia.js agrega la clase "oiia" al <body> mientras el modo está activo */
+
+/* Transición corta en el fondo del body para suavizar el cambio de color */
+body.oiia {
+  transition: background-color 0.15s ease;
+}
+
+/* Lo mismo para encabezado, pie y tarjetas, que también cambian de color cada 150 ms */
+body.oiia .encabezado,
+body.oiia .pie,
+body.oiia .tarjeta {
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
