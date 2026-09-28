@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Página: Sorpresa ("¡Nada en HD!")
+     Muestra una imagen sorpresa. Si la imagen principal no existe,
+     se muestra una imagen alternativa.
+     Ubicación esperada: dentro de una subcarpeta (por eso las rutas usan "../"). -->
+<html lang="es"> <!-- Idioma del documento: español -->
+
+<head>
+    <meta charset="UTF-8"> <!-- Codificación de caracteres: permite acentos y símbolos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Diseño adaptable a móviles -->
+    <title>¡Nada!</title> <!-- Título de la pestaña del navegador -->
+
+    <!-- Hoja de estilos global (una carpeta arriba) -->
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+<!-- ENCABEZADO: título y menú de navegación -->
+<header class="encabezado">
+    <h1>¡Nada en HD!</h1>
+
+    <nav class="navegacion">
+        <!-- Botón: ir a la página de inicio -->
+        <button onclick="window.location.href='../index.html'">Inicio</button>
+        <!-- Botón: ir a la galería (carpeta "contenido") -->
+        <button onclick="window.location.href='../contenido/galeria.html'">Galería</button>
+    </nav>
+</header>
+
+<!-- Imagen sorpresa.
+     - src: imagen principal (nada.jpg).
+     - alt: texto alternativo para accesibilidad o si la imagen no carga.
+     - onerror: si nada.jpg falla al cargar, se ejecuta este código:
+         1) this.onerror=null  → evita un bucle infinito si la alternativa también falla.
+         2) this.src=...       → reemplaza la imagen por miguelito1.jpeg (respaldo). -->
+<img src="../img/nada.jpg" alt="Imagen sorpresa"
+    onerror="this.onerror=null; this.src='../img/miguelito/miguelito1.jpeg';">
+</body>
+
+</html>
