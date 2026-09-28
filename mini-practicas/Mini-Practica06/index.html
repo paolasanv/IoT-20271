@@ -1,46 +1,90 @@
 <!DOCTYPE html>
-<html lang="es">
+<!-- Página de inicio: Mini Practica 06
+     Muestra dos tarjetas con imágenes de gatos que cambian (con sonido) al hacer clic,
+     un menú con tres botones (Galería, Presentación, Oiia) y los elementos
+     necesarios para el modo "Oiia" (video de fondo, canción y gatos rebotando). -->
+<html lang="es"> <!-- Idioma del documento: español -->
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mini Practica 06</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8"> <!-- Codificación de caracteres: permite acentos y símbolos -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Diseño adaptable a móviles -->
+  <title>Mini Practica 06</title> <!-- Título de la pestaña del navegador -->
+  <link rel="stylesheet" href="styles.css"> <!-- Hoja de estilos global -->
 </head>
 <body>
 
+  <!-- Video de fondo del modo Oiia.
+       Empieza invisible (opacity: 0 en el CSS); oiia.js lo muestra agregando la clase "activo".
+       - muted: sin sonido propio (el audio viene de #cancionOiia); además los navegadores
+                solo permiten reproducir video automáticamente si está silenciado
+       - loop: se repite continuamente
+       - playsinline: evita que se abra en pantalla completa en iOS -->
+  <video id="videoOiia" class="video-fondo" muted loop playsinline>
+    <source src="video/oiia.mp4" type="video/mp4">
+  </video>
+
+  <!-- ENCABEZADO: título y menú de navegación -->
   <header class="encabezado">
     <h1>Mini Practica 06</h1>
     <nav class="navegacion" aria-label="Navegación principal">
-      <button type="button">Inicio</button>
+      <!-- Ir a la página de la galería (carpeta "contenido") -->
       <button type="button" id="btnGaleria" onclick="window.location.href='contenido/galeria.html'">Galería</button>
-      <button type="button">Boton 1</button>
-      <button type="button">Boton 2</button>
+      <!-- Inicia la presentación automática (lo controla js/presentacion.js) -->
+      <button id="btnPresentacion">Presentación</button>
+      <!-- Activa/desactiva el modo Oiia (lo controla js/oiia.js) -->
+      <button type="button" id="btnOiia">Oiia</button>
     </nav>
   </header>
 
+  <!-- CONTENIDO PRINCIPAL -->
   <main class="principal">
     <section class="galeria" aria-label="Galería de imágenes">
+
+      <!-- Tarjeta 1: Miguelito. Al hacer clic en la imagen (id="clickGato"),
+           img_aleatorio.js cambia la foto y reproduce un sonido -->
       <figure class="tarjeta">
         <img 
              id = "clickGato"
              src="img/miguelito/miguelito1.jpeg"
              alt="Lic. Miguelito" width="480" height="320" style="cursor: pointer;">
-             <script src = "js/img_aleatorio.js"></script>
              
         <figcaption>Lic. Miguelito</figcaption>
       </figure>
 
+      <!-- Tarjeta 2: Aristogatos. Funciona igual, pero con el id="otroGato" -->
       <figure class="tarjeta">
-        <img src="img/gato2.jpeg"
-             alt="Imagen de prueba" width="480" height="320">
-        <figcaption>Imagen de prueba</figcaption>
+        <img 
+             id = "otroGato"
+             src="img/aristogatos/luna0.jpeg"
+             alt="Los Aristogatos" width="480" height="320" style="cursor: pointer;">
+
+        <figcaption>Los Aristogatos</figcaption>
       </figure>
     </section>
+
+    <!-- NOTA: este script se vuelve a cargar más abajo, junto con los demás.
+         La segunda carga es redundante (el navegador no puede volver a declarar
+         "const reproductor"), por lo que basta con dejar solo una de las dos. -->
+    <script src="js/img_aleatorio.js"></script>
   </main>
 
+  <!-- PIE DE PÁGINA: créditos -->
   <footer class="pie">
     <p>Por: Fabián & Leslie</p>
   </footer>
+
+<!-- Contenedor donde oiia.js inserta las imágenes que rebotan por la pantalla -->
+<div id="zonaGatos"></div>
+
+<!-- Canción del modo Oiia (se controla desde js/oiia.js) -->
+<audio id="cancionOiia" src="sonidos/oiia.mp3"></audio>
+    
+<!-- SCRIPTS (al final del body, para que todos los elementos anteriores ya existan) -->
+<!-- Cambia imagen y sonido al hacer clic en las tarjetas -->
+<script src="js/img_aleatorio.js"></script>
+<!-- Modo Oiia: canción, video, colores aleatorios y gatos rebotando -->
+<script src="js/oiia.js"></script>
+<!-- Presentación automática a pantalla completa -->
+<script src="js/presentacion.js"></script>
 
 </body>
 </html>

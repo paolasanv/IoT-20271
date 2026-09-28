@@ -1,36 +1,48 @@
 <!DOCTYPE html>
-<html lang="es">
+<!-- Página: Galería
+     Muestra una colección de imágenes que se generan dinámicamente con JavaScript.
+     Ubicación esperada: dentro de una subcarpeta (por eso las rutas usan "../"). -->
+<html lang="es"> <!-- Idioma del documento: español (ayuda a lectores de pantalla y buscadores) -->
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Galería</title>
+  <meta charset="UTF-8"> <!-- Codificación de caracteres: permite acentos, ñ y símbolos -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Diseño adaptable a móviles -->
+  <title>Galería</title> <!-- Título que aparece en la pestaña del navegador -->
+
+  <!-- Hoja de estilos global; "../" sube una carpeta para encontrar styles.css -->
   <link rel="stylesheet" href="../styles.css">
 </head>
 
 <body>
 
+  <!-- ENCABEZADO: título de la página y menú de navegación -->
   <header class="encabezado">
-    <h1>Galería de Miguelito</h1>
+    <h1>Galería</h1>
 
     <nav class="navegacion">
+      <!-- Botón que redirige a la página de inicio (una carpeta arriba) -->
       <button onclick="window.location.href='../index.html'">Inicio</button>
-      <button>Galería</button>
-      <button>Boton 1</button>
-      <button>Boton 2</button>
     </nav>
   </header>
 
+  <!-- CONTENIDO PRINCIPAL -->
   <main class="principal">
+    <!-- Contenedor de la galería; galeria.js lo localiza por su id="galeria"
+         y le inserta las imágenes -->
     <section class="galeria" id="galeria">
       <!-- Las imágenes se agregarán aquí -->
     </section>
   </main>
 
+  <!-- PIE DE PÁGINA: créditos -->
   <footer class="pie">
     <p>Por: Fabián & Leslie</p>
   </footer>
 
+  <!-- SCRIPTS (al final del body para que el HTML ya exista cuando se ejecuten) -->
+  <!-- galeria.js: crea y agrega las imágenes dentro de #galeria -->
   <script src="../js/galeria.js"></script>
+  <!-- asomado.js: script adicional (efecto "asomado") que se carga después de la galería -->
+  <script src="../js/asomado.js"></script>
 
 </body>
 </html>
