@@ -1,0 +1,153 @@
+<!DOCTYPE HTML>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel ESP32</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+  <!-- Encabezado: título y estado de la conexión WebSocket -->
+  <header class="top">
+    <div>
+      <h1>Panel de control ESP32</h1>
+      <p class="sub">Práctica 01: servidor web</p>
+    </div>
+    <div class="status" id="status" data-state="connecting" role="status" aria-live="polite">
+      <span class="dot"></span>
+      <span id="statusText">Conectando…</span>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <!-- Sensor DHT11: temperatura y humedad -->
+    <section class="panel climate" aria-labelledby="t-climate">
+      <h2 id="t-climate">Temperatura y humedad</h2>
+
+      <div class="climate-body">
+        <!-- Temperatura con escala de 0 a 50 °C -->
+        <div class="reading">
+          <div class="big">
+            <span id="temp_val">--</span><span class="unit">°C</span>
+          </div>
+          <div class="scale" aria-hidden="true">
+            <span class="marker" id="tempMarker"></span>
+          </div>
+          <div class="scale-labels" aria-hidden="true"><span>0</span><span>25</span><span>50</span></div>
+        </div>
+
+        <!-- Humedad con barra de llenado de 0 a 100 % -->
+        <div class="reading">
+          <div class="big">
+            <span id="hum_val">--</span><span class="unit">%</span>
+          </div>
+          <div class="level" aria-hidden="true">
+            <span class="level-fill" id="humFill"></span>
+          </div>
+          <div class="scale-labels" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Potenciómetro -->
+    <section class="panel gauge" aria-labelledby="t-pot">
+      <h2 id="t-pot">Potenciómetro</h2>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fill" id="potRing" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-read">
+          <span class="num" id="pot_val">--</span>
+          <span class="unit">V</span>
+        </div>
+      </div>
+      <svg class="spark" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true">
+        <polyline id="potSpark" points=""></polyline>
+      </svg>
+      <p class="caption">Últimos 30 segundos</p>
+    </section>
+
+    <!-- Fotorresistencia (LDR) -->
+    <section class="panel gauge" aria-labelledby="t-ldr">
+      <h2 id="t-ldr">Fotorresistencia</h2>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fill" id="ldrRing" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-read">
+          <span class="num" id="ldr_val">--</span>
+          <span class="unit">V</span>
+        </div>
+      </div>
+      <svg class="spark" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true">
+        <polyline id="ldrSpark" points=""></polyline>
+      </svg>
+      <p class="caption">Últimos 30 segundos</p>
+    </section>
+
+    <!-- LED con PWM -->
+    <section class="panel dimmer" aria-labelledby="t-pwm">
+      <div class="dimmer-head">
+        <div>
+          <h2 id="t-pwm">LED con PWM</h2>
+          <p class="caption">GPIO 27, ciclo de trabajo</p>
+        </div>
+        <div class="bulb" id="pwmBulb" aria-hidden="true"></div>
+      </div>
+      <div class="dimmer-value"><span class="num" id="pwmOut">0</span><span class="unit">/ 255</span></div>
+      <input type="range" class="slider" id="pwmSlider" min="0" max="255" value="0" aria-labelledby="t-pwm">
+    </section>
+
+    <!-- LED con DAC -->
+    <section class="panel dimmer" aria-labelledby="t-dac">
+      <div class="dimmer-head">
+        <div>
+          <h2 id="t-dac">LED con DAC</h2>
+          <p class="caption">GPIO 25, voltaje analógico</p>
+        </div>
+        <div class="bulb" id="dacBulb" aria-hidden="true"></div>
+      </div>
+      <div class="dimmer-value"><span class="num" id="dacOut">0</span><span class="unit">/ 255</span></div>
+      <input type="range" class="slider" id="dacSlider" min="0" max="255" value="0" aria-labelledby="t-dac">
+    </section>
+
+    <!-- Tres LEDs con interruptor -->
+    <section class="panel switches" aria-labelledby="t-sw">
+      <h2 id="t-sw">LEDs con interruptor</h2>
+      <div class="switch-row">
+
+        <label class="switch">
+          <input type="checkbox" role="switch" data-led="0">
+          <span class="bulb" aria-hidden="true"></span>
+          <span class="switch-name">LED 1</span>
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        </label>
+
+        <label class="switch">
+          <input type="checkbox" role="switch" data-led="1">
+          <span class="bulb" aria-hidden="true"></span>
+          <span class="switch-name">LED 2</span>
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        </label>
+
+        <label class="switch">
+          <input type="checkbox" role="switch" data-led="2">
+          <span class="bulb" aria-hidden="true"></span>
+          <span class="switch-name">LED 3</span>
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        </label>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

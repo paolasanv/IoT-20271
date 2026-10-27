@@ -1,0 +1,412 @@
+/* ==========================================================
+   Panel de control ESP32 - Práctica 01
+   Tema claro tipo cuaderno de laboratorio: papel cuadriculado,
+   tinta azul marino y un solo acento cobalto. Las lámparas
+   (LEDs) son el único elemento cálido de la página.
+   No usa fuentes ni íconos externos: funciona sin internet.
+   ========================================================== */
+
+:root {
+  --paper: #edf0f5;      /* fondo */
+  --card: #ffffff;       /* tarjetas */
+  --ink: #111b2e;        /* texto principal */
+  --muted: #5b6678;      /* texto secundario */
+  --line: #d5dbe6;       /* bordes */
+  --cobalt: #2b46f0;     /* acento: valores y controles */
+  --cobalt-soft: #dde3ff;
+  --lamp: #ffb21e;       /* color de los LEDs encendidos */
+  --ok: #0f9d6b;
+  --warn: #b7791f;
+  --bad: #d6362f;
+  --font: "Avenir Next", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 32px 20px 56px;
+  color: var(--ink);
+  font-family: var(--font);
+  background-color: var(--paper);
+  /* Cuadrícula tenue, como papel milimétrico */
+  background-image:
+    linear-gradient(rgba(17, 27, 46, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 27, 46, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ---------- Encabezado ---------- */
+.top {
+  max-width: 960px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Indicador de conexión */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.status .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.status[data-state="online"] .dot { background: var(--ok); }
+.status[data-state="stale"] .dot { background: var(--warn); }
+.status[data-state="offline"] .dot { background: var(--bad); }
+.status[data-state="connecting"] .dot { animation: pulse 1.2s ease-in-out infinite; }
+
+@keyframes pulse {
+  50% { opacity: 0.25; }
+}
+
+/* ---------- Rejilla y tarjetas ---------- */
+.grid {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px 22px;
+}
+
+/* Tarjetas que ocupan todo el ancho */
+.climate,
+.switches { grid-column: 1 / -1; }
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.caption {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.num,
+.big {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.unit {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ---------- DHT11 ---------- */
+.climate-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.big {
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--cobalt);
+}
+
+.big .unit { font-size: 1.4rem; }
+
+/* Escala de temperatura: el color indica frío a calor */
+.scale {
+  position: relative;
+  height: 8px;
+  margin-top: 16px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #4f8cff, #9ad1c0 45%, #ffc857 70%, #e4572e);
+}
+
+.marker {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 4px;
+  height: 18px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: left 0.6s ease;
+}
+
+/* Barra de humedad */
+.level {
+  height: 8px;
+  margin-top: 16px;
+  border-radius: 4px;
+  background: var(--cobalt-soft);
+  overflow: hidden;
+}
+
+.level-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--cobalt);
+  transition: width 0.6s ease;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* ---------- Medidores circulares ---------- */
+.gauge { text-align: center; }
+.gauge h2 { text-align: left; }
+
+.ring-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  /* El anillo abarca 270° y se abre en la parte inferior */
+  transform: rotate(135deg);
+  transform-origin: 50% 50%;
+}
+
+.ring-track {
+  stroke: var(--cobalt-soft);
+  stroke-dasharray: 245 327;   /* 245 = 75 % de la circunferencia (2π·52 ≈ 327) */
+}
+
+.ring-fill {
+  stroke: var(--cobalt);
+  stroke-dasharray: 0 327;     /* JavaScript actualiza el primer valor */
+  transition: stroke-dasharray 0.5s ease;
+}
+
+.ring-read {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.ring-read .num {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+/* Gráfica de los últimos valores */
+.spark {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.spark polyline {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- Lámparas (LEDs en pantalla) ---------- */
+.bulb {
+  --glow: 0;   /* 0 = apagada, 1 = brillo máximo; JavaScript lo actualiza */
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: color-mix(in srgb, var(--lamp) calc(var(--glow) * 100%), #e4e8ef);
+  box-shadow: 0 0 calc(var(--glow) * 26px) calc(var(--glow) * 6px) rgba(255, 178, 30, calc(var(--glow) * 0.75));
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+/* ---------- Reguladores de brillo ---------- */
+.dimmer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dimmer-head h2 { margin-bottom: 0; }
+
+.dimmer-value {
+  margin: 14px 0 12px;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.dimmer-value .unit { font-size: 1rem; }
+
+.slider {
+  --p: 0%;   /* Porción rellena de la barra; JavaScript la actualiza */
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--cobalt) var(--p), var(--cobalt-soft) var(--p));
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--card);
+  background: var(--cobalt);
+  box-shadow: 0 1px 4px rgba(17, 27, 46, 0.35);
+}
+
+.slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--card);
+  background: var(--cobalt);
+  box-shadow: 0 1px 4px rgba(17, 27, 46, 0.35);
+}
+
+/* ---------- Interruptores ---------- */
+.switch-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* El checkbox real queda oculto pero accesible con teclado y lector de pantalla */
+.switch input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switch-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  background: #b9c1d0;
+  transition: background 0.2s;
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(17, 27, 46, 0.35);
+  transition: transform 0.2s;
+}
+
+.switch input:checked ~ .track { background: var(--cobalt); }
+.switch input:checked ~ .track .knob { transform: translateX(20px); }
+.switch input:checked ~ .bulb { --glow: 1; }
+
+/* ---------- Accesibilidad ---------- */
+.slider:focus-visible,
+.switch input:focus-visible ~ .track {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 720px) {
+  body { padding: 20px 14px 40px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .climate-body { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .switch-row { grid-template-columns: minmax(0, 1fr); }
+}
