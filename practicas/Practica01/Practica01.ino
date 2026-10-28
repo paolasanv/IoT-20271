@@ -13,7 +13,7 @@ Protocolo de comandos (texto plano, navegador -> ESP32):
     dac:<0-255>          brillo del LED DAC
     led:<0-2>:<0|1>      apaga o enciende uno de los 3 LEDs de interruptor
 
-Conexiones (resistencia de 220 Ω en serie con cada LED):
+Conexiones:
     DHT11 (dato)  -> GPIO 32
     LDR (divisor) -> GPIO 34   (solo entrada, ADC1)
     Potenciómetro -> GPIO 35   (solo entrada, ADC1)
