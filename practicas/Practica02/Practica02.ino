@@ -40,9 +40,9 @@ unsigned long tUltimaAlertaEnviada = 0;
 const unsigned long INTERVALO_ALERTA = 10000;       // Máximo una alerta cada 10 s
 
 // ---------------- Credenciales ----------------
-const char* ssid = "TP-Link_8960"; // A modificar
-const char* password = "53899736";	   // A modificar
-const char* token = "";   // PENDIENTE: token entregado por @BotFather
+const char* ssid = "ARRIS-EE42"; // A modificar
+const char* password = "22F8533E547D9011";	   // A modificar
+const char* token = "9173645881:AAFers-5RwDHfgmo8DIDz02Wj_Nn65nHTPQ";   // Token entregado por BotFather
 
 // ==============
 // SETUP
