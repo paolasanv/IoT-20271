@@ -93,7 +93,6 @@ bool handleFileRead(String path) {
 
 //----------------------
 // Lectura promediada del ADC
-// El ADC del ESP32 es ruidoso; promediar 16 muestras estabiliza el valor mostrado.
 float readVoltage(int pin) {
   long suma = 0;
   for (int i = 0; i < 16; i++) suma += analogRead(pin);
@@ -102,7 +101,7 @@ float readVoltage(int pin) {
 
 //----------------------
 // Envía al navegador el estado actual de los LEDs
-// Se manda a todos los clientes para que varias pestañas/dispositivos se mantengan sincronizados.
+// Se manda a todos los clientes para que varias pestañas/dispositivos se mantengan sincronizados
 void broadcastState() {
   char buf[80];
   snprintf(buf, sizeof(buf), "{\"pwm\":%d,\"dac\":%d,\"leds\":[%d,%d,%d]}",
